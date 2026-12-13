@@ -15,7 +15,7 @@
         <Authors>Vicious Vikki</Authors>
         <Company>$(Authors)</Company>
         <Version Condition="$(Version) == ''">4.0.0</Version>
-        <RequiredExiledVersion>9.14.2</RequiredExiledVersion>
+        <RequiredExiledVersion>10.0.0</RequiredExiledVersion>
     </PropertyGroup>
 
     <ItemGroup>
@@ -23,7 +23,6 @@
     </ItemGroup>
 
     <ItemGroup>
-        <Reference Include="Assembly-CSharp" Publicize="true"/>
         <Reference Include="Assembly-CSharp-firstpass"/>
         <Reference Include="CommandSystem.Core"/>
         <Reference Include="mscorlib"/>

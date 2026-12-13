@@ -12,6 +12,7 @@ using Exiled.Events.EventArgs.Player;
 using Exiled.Events.EventArgs.Scp079;
 using Exiled.Events.Handlers;
 using Interactables.Interobjects.DoorUtils;
+using InventorySystem.Items;
 using InventorySystem.Items.Firearms.Attachments;
 using JetBrains.Annotations;
 using MEC;

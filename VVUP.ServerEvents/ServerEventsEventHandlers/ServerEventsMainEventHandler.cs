@@ -6,6 +6,7 @@ using Exiled.CustomItems.API.Features;
 using Exiled.Events.EventArgs.Map;
 using Exiled.Events.EventArgs.Player;
 using Exiled.Events.EventArgs.Server;
+using InventorySystem.Items;
 using MEC;
 using PlayerRoles;
 using UnityEngine;
@@ -62,7 +63,7 @@ namespace VVUP.ServerEvents.ServerEventsEventHandlers
             PeanutInfectionEventHandlers.EndEvent();
             VariableLightsEventHandlers.EndEvent();
             ShortEventHandlers.EndEvent();
-            FreezingTemperaturesEventHandlers.EndEvent();
+            //FreezingTemperaturesEventHandlers.EndEvent();
             ChaoticEventHandlers.EndEvent();
             NameRedactedEventHandlers.EndEvent();
             AfterHoursEventHandlers.EndEvent();
@@ -110,10 +111,10 @@ namespace VVUP.ServerEvents.ServerEventsEventHandlers
                         Log.Debug("VVUP Server Events: Activating Short People Event");
                         var shortEventHandlers = new ShortEventHandlers();
                         break;
-                    case "FreezingTemps":
+                    /*case "FreezingTemps":
                         Log.Debug("VVUP Server Events: Activating Freezing Temperatures Event");
                         var freezingTemperaturesHandlers = new FreezingTemperaturesEventHandlers();
-                        break;
+                        break;*/
                     case "NameRedacted":
                         Log.Debug("VVUP Server Events: Activating Name Redacted Event");
                         var nameRedactedHandler = new NameRedactedEventHandlers();
@@ -249,7 +250,7 @@ namespace VVUP.ServerEvents.ServerEventsEventHandlers
                         ev.Player.EnableEffect(EffectType.Bleeding, 1, GetRandomNumber.GetRandomFloat());
                         break;
                     case 4:
-                        ev.Player.EnableEffect(EffectType.Blinded, 1, GetRandomNumber.GetRandomFloat());
+                        ev.Player.EnableEffect(EffectType.Blindness, 1, GetRandomNumber.GetRandomFloat());
                         break;
                     case 5:
                         ev.Player.EnableEffect(EffectType.Burned, 1, GetRandomNumber.GetRandomFloat());

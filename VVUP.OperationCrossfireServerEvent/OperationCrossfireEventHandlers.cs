@@ -3,6 +3,7 @@ using Exiled.API.Extensions;
 using Exiled.API.Features;
 using Exiled.CustomItems.API.Features;
 using Exiled.Events.EventArgs.Player;
+using InventorySystem.Items;
 using LightContainmentZoneDecontamination;
 using MEC;
 using PlayerRoles;
@@ -79,8 +80,7 @@ namespace VVUP.OperationCrossfireServerEvent
             });
             Map.IsDecontaminationEnabled = false;
             
-            DecontaminationController.Singleton.DecontaminationOverride =
-                DecontaminationController.DecontaminationStatus.Disabled;
+            DecontaminationController.ServerDisableDecontamination();
             
             // Event Handlers Setup
             PlayerEvent.Verified += OnPlayerJoinOcf;
@@ -265,7 +265,7 @@ namespace VVUP.OperationCrossfireServerEvent
         public void OnDoorInteractOcf(InteractingDoorEventArgs ev)
         {
             if (!OcfStarted) return;
-            if (ev.Door.Type == DoorType.Scp914Gate
+            if (ev.Door.Type == DoorType.Scp914Door
                 && ev.Player.CurrentItem != null
                 && CustomItem.TryGet(ev.Player.CurrentItem, out var customItem)
                 && customItem != null

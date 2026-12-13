@@ -5,6 +5,7 @@ using Exiled.API.Features.Roles;
 using Exiled.API.Features.Spawn;
 using Exiled.CustomItems.API.Features;
 using Exiled.Events.EventArgs.Player;
+using InventorySystem.Items;
 using MEC;
 using PlayerRoles;
 using UnityEngine;

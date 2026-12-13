@@ -1,4 +1,5 @@
 using Exiled.API.Features;
+using InventorySystem.Items;
 using MEC;
 using UnityEngine;
 using VVUP.Base.API;

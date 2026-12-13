@@ -8,6 +8,7 @@ using YamlDotNet.Serialization;
 using UnityEngine;
 using MEC;
 using System.ComponentModel;
+using InventorySystem.Items;
 using VVUP.Base.API;
 
 namespace VVUP.CustomItems.Items.Other

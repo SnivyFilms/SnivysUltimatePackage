@@ -4,6 +4,7 @@ using Exiled.API.Features.Attributes;
 using Exiled.API.Features.Spawn;
 using Exiled.CustomItems.API.Features;
 using Exiled.Events.EventArgs.Player;
+using InventorySystem.Items;
 using UnityEngine;
 using VVUP.Base.API;
 using YamlDotNet.Serialization;
@@ -38,7 +39,7 @@ namespace VVUP.CustomItems.Items.Other
             },
             new ApplyEffects()
             {
-                EffectType = EffectType.Blinded,
+                EffectType = EffectType.Blindness,
                 Intensity = 50,
                 Duration = 40,
             },

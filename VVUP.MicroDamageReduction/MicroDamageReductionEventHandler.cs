@@ -13,7 +13,7 @@ namespace VVUP.MicroDamageReduction
         {
             if (ev.Player == null)
                 return;
-            if (ev.DamageHandler.Type != DamageType.MicroHid)
+            if (ev.DamageHandler.Type is not (DamageType.MicroHidChargeFire or DamageType.MicroHidPrimaryFire))
                 return;
             
             Log.Debug("VVUP Micro Damage Reduction: Checking if damage can be reduced");

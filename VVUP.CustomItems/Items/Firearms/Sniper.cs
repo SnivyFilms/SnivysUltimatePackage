@@ -8,6 +8,7 @@ using Exiled.Events.EventArgs.Item;
 using Exiled.Events.EventArgs.Player;
 using InventorySystem.Items.Firearms.Attachments;
 using System.ComponentModel;
+using InventorySystem.Items;
 using UnityEngine;
 using VVUP.Base;
 using VVUP.Base.API;

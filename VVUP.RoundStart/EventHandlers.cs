@@ -36,11 +36,11 @@ namespace VVUP.RoundStart
                 });
             }
 
-            if (Plugin.Instance.Config.DecontaminationChanges)
+            /*if (Plugin.Instance.Config.DecontaminationChanges)
             {
                 Log.Debug("VVUP Round Start Events: Changing Decontamination Time");
                 Decontamination.Offset = Plugin.Instance.Config.DecontaminationTime;
-            }
+            }*/
         }
     }
 }

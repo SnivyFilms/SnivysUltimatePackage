@@ -46,7 +46,7 @@ namespace VVUP.PostNukeEnhancements
         private IEnumerator<float> LightCoroutine()
         {
             Log.Debug("VVUP Post Nuke Enhancements: Starting LightCoroutine.");
-            var surfaceRooms = Room.List.Where(room => room.Type == RoomType.Surface).ToList();
+            var surfaceRooms = Room.List.Where(room => room.Type is RoomType.SurfaceExterior or RoomType.SurfaceCassie or RoomType.SurfaceGarage or RoomType.SurfaceGateA or RoomType.SurfaceGateB).ToList();
             if (Plugin.Config.SurfaceBlackout)
             {
                 surfaceRooms.ForEach(room => room.TurnOffLights(Plugin.Config.SurfaceBlackoutDuration));

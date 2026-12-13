@@ -15,4 +15,8 @@
   <ItemGroup>
     <ProjectReference Include="../VVUP.Base/VVUP.Base.csproj"/>
   </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Northwood.LabAPI" />
+  </ItemGroup>
 </Project>

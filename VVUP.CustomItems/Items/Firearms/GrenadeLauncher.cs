@@ -9,6 +9,7 @@ using Exiled.API.Features.Pickups.Projectiles;
 using Exiled.API.Features.Spawn;
 using Exiled.CustomItems.API.Features;
 using Exiled.Events.EventArgs.Player;
+using InventorySystem.Items;
 using InventorySystem.Items.Firearms.Modules;
 using JetBrains.Annotations;
 using MEC;

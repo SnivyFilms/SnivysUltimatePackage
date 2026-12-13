@@ -19,7 +19,7 @@ namespace VVUP.ServerEvents.ServerEventsCommands
                                 RegisterCommand(new AfterHoursCommand());
                                 RegisterCommand(new BlackoutCommand());
                                 RegisterCommand(new ChaoticCommand());
-                                RegisterCommand(new FreezingTemperaturesCommand());
+                                //RegisterCommand(new FreezingTemperaturesCommand());
                                 RegisterCommand(new NameRedactedCommand());
                                 RegisterCommand(new PeanutHydraCommand());
                                 RegisterCommand(new PeanutInfectionCommand());

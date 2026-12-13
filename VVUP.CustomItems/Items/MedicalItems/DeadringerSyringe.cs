@@ -3,9 +3,11 @@ using Exiled.API.Enums;
 using Exiled.API.Extensions;
 using Exiled.API.Features;
 using Exiled.API.Features.Attributes;
+using Exiled.API.Features.Ragdoll;
 using Exiled.API.Features.Spawn;
 using Exiled.CustomItems.API.Features;
 using Exiled.Events.EventArgs.Player;
+using InventorySystem.Items;
 using MEC;
 using UnityEngine;
 using VVUP.Base.API;
@@ -36,7 +38,7 @@ namespace VVUP.CustomItems.Items.MedicalItems
         {
             new()
             {
-                EffectType = EffectType.Blinded,
+                EffectType = EffectType.Blindness,
                 Intensity = 1,
                 Duration = 15f,
                 AddDurationIfActive = true

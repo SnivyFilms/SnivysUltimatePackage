@@ -1,5 +1,6 @@
 using Exiled.API.Features.Spawn;
 using Exiled.CustomRoles.API.Features;
+using InventorySystem.Items;
 using PlayerRoles;
 using VVUP.CustomRoles.Abilities.Passive;
 using VVUP.CustomRoles.API;

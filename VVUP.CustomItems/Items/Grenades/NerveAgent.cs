@@ -6,6 +6,7 @@ using Exiled.API.Features.Pickups;
 using Exiled.API.Features.Spawn;
 using Exiled.CustomItems.API.Features;
 using Exiled.Events.EventArgs.Map;
+using InventorySystem.Items;
 using MEC;
 using UnityEngine;
 using VVUP.Base.API;

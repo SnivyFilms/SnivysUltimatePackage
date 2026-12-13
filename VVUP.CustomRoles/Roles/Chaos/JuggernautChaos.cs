@@ -1,6 +1,7 @@
 ﻿using Exiled.API.Enums;
 using Exiled.API.Features.Spawn;
 using Exiled.CustomRoles.API.Features;
+using InventorySystem.Items;
 using InventorySystem.Items.Usables.Scp330;
 using PlayerRoles;
 using VVUP.CustomRoles.Abilities.Passive;

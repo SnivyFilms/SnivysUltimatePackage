@@ -5,6 +5,7 @@ using Exiled.API.Features.Attributes;
 using Exiled.API.Features.Spawn;
 using Exiled.CustomItems.API.Features;
 using Exiled.Events.EventArgs.Player;
+using InventorySystem.Items;
 using UnityEngine;
 using VVUP.Base.API;
 using YamlDotNet.Serialization;
@@ -90,7 +91,7 @@ namespace VVUP.CustomItems.Items.Armor
 
         private void OnHurting(HurtingEventArgs ev)
         {
-            if (ev.DamageHandler.Type == DamageType.Explosion && _playersWithArmorOn.Contains(ev.Player))
+            if (ev.DamageHandler.Type == DamageType.ExplosionGrenade && _playersWithArmorOn.Contains(ev.Player))
             {
                 Log.Debug("VVUP Custom Items: Explosion damage, reducing damage.");
                 ev.DamageHandler.Damage *= ExplosiveDamageReduction;

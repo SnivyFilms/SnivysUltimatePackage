@@ -26,6 +26,7 @@
     <ItemGroup>
         <PackageReference Include="Lib.Harmony"/>
         <PackageReference Include="ExMod.Exiled"/>
+        <PackageReference Include="Northwood.LabAPI" />
     </ItemGroup>
 
     <Target Name="CopyDependencies" AfterTargets="Build">

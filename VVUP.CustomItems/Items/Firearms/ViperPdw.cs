@@ -7,6 +7,7 @@ using Exiled.CustomItems.API.Features;
 using Exiled.Events.EventArgs.Item;
 using Exiled.Events.EventArgs.Player;
 using Exiled.Events.EventArgs.Server;
+using InventorySystem.Items;
 using InventorySystem.Items.Firearms.Attachments;
 using MEC;
 using UnityEngine;

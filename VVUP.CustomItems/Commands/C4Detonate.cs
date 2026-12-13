@@ -24,7 +24,7 @@ namespace VVUP.CustomItems.Commands
 
             if (Items.Grenades.C4.Instance.RequireDetonator && (ply.CurrentItem is null || ply.CurrentItem.Type != Items.Grenades.C4.Instance.DetonatorItem))
             {
-                response = $"\n<color=red>You need to have a Remote Detonator ({Items.Grenades.C4.Instance.DetonatorItem}) in your hand to detonate C4!</color>";
+                response = "You need to have a Remote Detonator in your hand to detonate C4 charges!";
                 return false;
             }
 

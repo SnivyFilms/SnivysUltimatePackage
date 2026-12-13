@@ -9,6 +9,7 @@ using Exiled.Events.EventArgs.Player;
 using InventorySystem.Items.Firearms.Extensions;
 using MEC;
 using System.ComponentModel;
+using InventorySystem.Items;
 using UnityEngine;
 using UserSettings.ServerSpecific;
 using VVUP.Base.API;
@@ -133,13 +134,12 @@ namespace VVUP.CustomItems.Items.Firearms
             Quaternion quaternion = Quaternion.LookRotation(direction);
 
             Primitive centerBeam = Primitive.Create(
-                PrimitiveType.Cube,
-                (PrimitiveFlags)2,
-                new Vector3?(laserPosition),
-                new Vector3?(quaternion.eulerAngles),
-                new Vector3?(laserSize),
-                true,
-                new Color?(color)
+                position: laserPosition,
+                rotation: quaternion,
+                scale: laserSize,
+                type: PrimitiveToyType.Cube,
+                flags: (PrimitiveFlags)2,
+                color: color
             );
 
             Timing.RunCoroutine(LaserFade(centerBeam));
@@ -181,13 +181,12 @@ namespace VVUP.CustomItems.Items.Firearms
                 Vector3 cubeScale = new Vector3(SpiralParticleSize * 0.2f, SpiralParticleSize * 0.2f, segmentLength);
 
                 Primitive spiralSegment = Primitive.Create(
-                    PrimitiveType.Cube,
-                    (PrimitiveFlags)2,
-                    new Vector3?(segmentCenter),
-                    new Vector3?(spiralRotation.eulerAngles),
-                    new Vector3?(cubeScale),
-                    true,
-                    new Color?(color)
+                    position: segmentCenter,
+                    rotation: spiralRotation,
+                    scale: cubeScale,
+                    type: PrimitiveToyType.Cube,
+                    flags: (PrimitiveFlags)2,
+                    color: color
                 );
 
                 Timing.RunCoroutine(LaserFade(spiralSegment));

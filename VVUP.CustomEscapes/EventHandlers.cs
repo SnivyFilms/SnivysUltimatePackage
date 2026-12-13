@@ -1,6 +1,7 @@
 ﻿using Exiled.API.Enums;
 using Exiled.API.Features;
 using Exiled.Events.EventArgs.Player;
+using LabApi.Events.Arguments.PlayerEvents;
 using PlayerRoles;
 using UnityEngine;
 using PlayerAPI = Exiled.API.Features.Player;
@@ -86,8 +87,8 @@ namespace VVUP.CustomEscapes
                     Log.Debug($"VVUP Custom Escapes: Player {player.Nickname} cuffed state {player.IsCuffed} does not match required cuffed state {customEscapeHandlers.Detained}");
                     continue;
                 }
-
-                var escapingEvent = new EscapingEventArgs(player.ReferenceHub, customEscapeHandlers.NewRole, EscapeScenario.CustomEscape);
+                
+                PlayerEscapingEventArgs escapingEvent = new PlayerEscapingEventArgs(player.ReferenceHub, player.Role, customEscapeHandlers.NewRole, (Escape.EscapeScenarioType)EscapeScenario.CustomEscape, escapeZone: new Bounds());
                 Exiled.Events.Handlers.Player.OnEscaping(escapingEvent);
 
                 if (player.Role.Type != customEscapeHandlers.NewRole)

@@ -1,4 +1,4 @@
-﻿using CommandSystem;
+﻿/*using CommandSystem;
 using Exiled.API.Features;
 using Exiled.Permissions.Extensions;
 using VVUP.ServerEvents.ServerEventsEventHandlers;
@@ -24,4 +24,4 @@ namespace VVUP.ServerEvents.ServerEventsCommands.EventCommands
             return true;
         }
     }
-}
+}*/

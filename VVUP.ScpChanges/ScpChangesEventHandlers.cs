@@ -7,6 +7,7 @@ using Exiled.CustomRoles.API.Features;
 using Exiled.Events.EventArgs.Player;
 using Exiled.Events.EventArgs.Scp096;
 using Exiled.Events.EventArgs.Warhead;
+using InventorySystem.Items;
 using MEC;
 using PlayerRoles;
 using PlayerRoles.PlayableScps.Scp096;

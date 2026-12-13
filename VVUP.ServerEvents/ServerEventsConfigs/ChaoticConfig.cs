@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel;
+using InventorySystem.Items;
 using JetBrains.Annotations;
 
 namespace VVUP.ServerEvents.ServerEventsConfigs

@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using InventorySystem.Items;
 
 namespace VVUP.ServerEvents.ServerEventsConfigs
 {

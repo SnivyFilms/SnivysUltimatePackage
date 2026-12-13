@@ -4,8 +4,9 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="ExMod.Exiled" Version="9.14.2" />
+    <PackageVersion Include="ExMod.Exiled" Version="10.0.0-beta1" />
     <PackageVersion Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.2" />
     <PackageVersion Include="Lib.Harmony" Version="2.2.2" />
+    <PackageVersion Include="Northwood.LabAPI" Version="2.0.0-beta.2" />
   </ItemGroup>
 </Project>

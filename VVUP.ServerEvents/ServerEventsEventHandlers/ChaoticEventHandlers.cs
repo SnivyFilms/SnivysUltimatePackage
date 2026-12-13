@@ -3,6 +3,7 @@ using Exiled.API.Extensions;
 using Exiled.API.Features;
 using Exiled.API.Features.Items;
 using Exiled.CustomItems.API.Features;
+using InventorySystem.Items;
 using LightContainmentZoneDecontamination;
 using MEC;
 using PlayerRoles;
@@ -65,7 +66,7 @@ namespace VVUP.ServerEvents.ServerEventsEventHandlers
                 {
                     Log.Debug("VVUP Server Events, Chaotic: Event ends other events active, ending other events.");
                     BlackoutEventHandlers.EndEvent();
-                    FreezingTemperaturesEventHandlers.EndEvent();
+                    //FreezingTemperaturesEventHandlers.EndEvent();
                     PeanutHydraEventHandlers.EndEvent();
                     PeanutInfectionEventHandlers.EndEvent();
                     ShortEventHandlers.EndEvent();
@@ -165,7 +166,7 @@ namespace VVUP.ServerEvents.ServerEventsEventHandlers
                                 if (!_config.TeleportToFacilityAfterNuke && Warhead.IsDetonated)
                                 {
                                     Log.Debug($"VVUP Server Events, Chaotic: Warhead has been detonated, teleporting {player.Nickname} somewhere on Surface");
-                                    player.Teleport(Room.List.Where(r => r.Type is RoomType.Surface).GetRandomValue());
+                                    player.Teleport(Room.List.Where(r => r.Type is RoomType.SurfaceExterior or RoomType.SurfaceCassie or RoomType.SurfaceGarage or RoomType.SurfaceGateA or RoomType.SurfaceGateB).GetRandomValue());
                                 }
 
                                 else if (!_config.TeleportToLightAfterDecom &&
@@ -422,7 +423,7 @@ namespace VVUP.ServerEvents.ServerEventsEventHandlers
 
                         break;
                     // Freezing Temperatures
-                    case 9:
+                    /*case 9:
                         if (_config.ChaosEventEnablesOtherEvents)
                         {
                             Log.Debug("VVUP Server Events, Chaotic: Chaos Event Enables other Events true, running Freezing Temperature Event");
@@ -436,7 +437,7 @@ namespace VVUP.ServerEvents.ServerEventsEventHandlers
                             Log.Debug("VVUP Server Events, Chaotic: Chaos Event enabling other events is disabled");
                         }
 
-                        break;
+                        break;*/
                     // Peanut Hydra
                     case 10:
                         if (_config.ChaosEventEnablesOtherEvents)
@@ -799,11 +800,11 @@ namespace VVUP.ServerEvents.ServerEventsEventHandlers
                                     Warhead.IsLocked = true;
                                 }
 
-                                if (!Map.IsLczDecontaminated)
+                                /*if (!Map.IsLczDecontaminated)
                                 {
                                     _previousDecomTime = DecontaminationController.Singleton.RoundStartTime;
                                     DecontaminationController.Singleton.RoundStartTime = -1.0;
-                                }
+                                }*/
                             }
 
                             _routerKickingSimulator = Timing.RunCoroutine(RouterKickingSimulator());
@@ -1178,10 +1179,10 @@ namespace VVUP.ServerEvents.ServerEventsEventHandlers
                         Log.Debug("VVUP Server Events, Chaotic: Waiting a fixed 15 seconds before reenabling decom & nuke");
                         Timing.WaitForSeconds(15);
                         Log.Debug("VVUP Server Events, Chaotic: 15 seconds has passed, reenabling decom and nuke");
-                        if (!Map.IsLczDecontaminated)
+                        /*if (!Map.IsLczDecontaminated)
                         {
                             DecontaminationController.Singleton.RoundStartTime = _previousDecomTime;
-                        }
+                        }*/
 
                         if (!Warhead.IsDetonated)
                         {
