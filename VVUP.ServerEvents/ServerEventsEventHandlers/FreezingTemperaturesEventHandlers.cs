@@ -1,9 +1,9 @@
-﻿using System.Collections.Generic;
-using Exiled.API.Enums;
+﻿/*using Exiled.API.Enums;
 using Exiled.API.Features;
 using Exiled.API.Features.Doors;
 using Exiled.API.Features.Items;
 using Interactables.Interobjects.DoorUtils;
+using InventorySystem.Items;
 using LightContainmentZoneDecontamination;
 using MEC;
 using UnityEngine;
@@ -212,4 +212,4 @@ namespace VVUP.ServerEvents.ServerEventsEventHandlers
             Timing.KillCoroutines(_freezingTemperaturesHandle);
         }
     }
-}
+}*/

@@ -1,5 +1,4 @@
-﻿using System;
-using CommandSystem;
+﻿using CommandSystem;
 using Exiled.API.Features;
 using VVUP.ServerEvents.ServerEventsCommands.EventCommands;
 
@@ -20,7 +19,7 @@ namespace VVUP.ServerEvents.ServerEventsCommands
                                 RegisterCommand(new AfterHoursCommand());
                                 RegisterCommand(new BlackoutCommand());
                                 RegisterCommand(new ChaoticCommand());
-                                RegisterCommand(new FreezingTemperaturesCommand());
+                                //RegisterCommand(new FreezingTemperaturesCommand());
                                 RegisterCommand(new NameRedactedCommand());
                                 RegisterCommand(new PeanutHydraCommand());
                                 RegisterCommand(new PeanutInfectionCommand());

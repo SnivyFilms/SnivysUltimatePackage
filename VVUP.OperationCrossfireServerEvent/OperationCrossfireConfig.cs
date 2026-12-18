@@ -1,6 +1,6 @@
-using System.Collections.Generic;
 using System.ComponentModel;
 using Exiled.API.Interfaces;
+using InventorySystem.Items;
 using VVUP.OperationCrossfireServerEvent.Items;
 
 namespace VVUP.OperationCrossfireServerEvent

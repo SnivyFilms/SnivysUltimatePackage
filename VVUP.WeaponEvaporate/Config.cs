@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using Exiled.API.Enums;
 using Exiled.API.Interfaces;
 
@@ -13,7 +12,7 @@ namespace VVUP.WeaponEvaporate
         [Description("Left is the Damage Type, such as damage coming from a Revolver, or a MicroHID. The Right is the HitboxType required to cause evaporation, Types are 'Body', 'Headshot', 'Limb', and 'Any' for HitboxTypes. Any should be used for non-standard damage types like the MicroHID.")]
         public Dictionary<DamageType, EventHandlers.HitBoxEnums> WeaponHitToEvaporate { get; set; } = new Dictionary<DamageType, EventHandlers.HitBoxEnums>
         {
-            { DamageType.MicroHid, EventHandlers.HitBoxEnums.Any },
+            { DamageType.MicroHidChargeFire, EventHandlers.HitBoxEnums.Any },
             { DamageType.Revolver, EventHandlers.HitBoxEnums.Headshot },
         };
     }

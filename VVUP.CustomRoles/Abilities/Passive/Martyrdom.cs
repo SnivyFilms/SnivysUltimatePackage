@@ -4,6 +4,7 @@ using Exiled.API.Features.Attributes;
 using Exiled.API.Features.Items;
 using Exiled.CustomRoles.API.Features;
 using Exiled.Events.EventArgs.Player;
+using InventorySystem.Items;
 using Item = Exiled.API.Features.Items.Item;
 using Player = Exiled.Events.Handlers.Player;
 

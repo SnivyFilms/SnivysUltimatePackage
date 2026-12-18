@@ -1,18 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Linq;
+﻿using System.ComponentModel;
 using CustomPlayerEffects;
 using Exiled.API.Enums;
 using Exiled.API.Features;
 using Exiled.API.Features.Attributes;
 using Exiled.API.Features.Pools;
+using Exiled.API.Features.Ragdoll;
 using Exiled.API.Features.Roles;
 using Exiled.API.Features.Spawn;
 using Exiled.CustomItems.API.Features;
 using Exiled.Events.EventArgs.Interfaces;
 using Exiled.Events.EventArgs.Player;
 using Exiled.Events.Handlers;
+using InventorySystem.Items;
 using MEC;
 using Mirror;
 using PlayerRoles;
@@ -166,7 +165,7 @@ namespace VVUP.CustomItems.Items.Firearms
 
             if (ev.Player.Role.Team == Team.SCPs)
             {
-                int randomNumber = Base.GetRandomNumber.GetRandomInt(1, 101);
+                int randomNumber = GetRandomNumber.GetRandomInt(1, 101);
                 Log.Debug(
                     $"VVUP Custom Items: Tranquilizer, rolled {randomNumber}, checking if SCP can be tranquilized");
                 if (randomNumber <= ScpResistChance)

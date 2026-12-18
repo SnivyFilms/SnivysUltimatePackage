@@ -1,11 +1,11 @@
-﻿using System.Collections.Generic;
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using Exiled.API.Enums;
 using Exiled.API.Features;
 using Exiled.API.Features.Attributes;
 using Exiled.API.Features.Spawn;
 using Exiled.CustomItems.API.Features;
 using Exiled.Events.EventArgs.Player;
+using InventorySystem.Items;
 using MEC;
 using UnityEngine;
 using VVUP.Base.API;
@@ -90,7 +90,7 @@ namespace VVUP.CustomItems.Items.Other
             base.UnsubscribeEvents();
         }
 
-        protected override void OnDropping(DroppingItemEventArgs ev)
+        protected override void OnDroppingItem(DroppingItemEventArgs ev)
         {
             if (_playersUsingScp1499.ContainsKey(ev.Player) && Check(ev.Item))
             {

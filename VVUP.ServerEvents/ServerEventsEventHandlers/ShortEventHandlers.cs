@@ -1,5 +1,5 @@
-﻿using System.Collections.Generic;
-using Exiled.API.Features;
+﻿using Exiled.API.Features;
+using InventorySystem.Items;
 using VVUP.ServerEvents.ServerEventsConfigs;
 using LabApiCassie = LabApi.Features.Wrappers.Announcer;
 

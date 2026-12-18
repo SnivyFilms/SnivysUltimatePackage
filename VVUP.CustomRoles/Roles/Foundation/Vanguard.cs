@@ -1,7 +1,7 @@
-using System.Collections.Generic;
 using Exiled.API.Enums;
 using Exiled.API.Features.Spawn;
 using Exiled.CustomRoles.API.Features;
+using InventorySystem.Items;
 using PlayerRoles;
 using VVUP.CustomRoles.API;
 using YamlDotNet.Serialization;

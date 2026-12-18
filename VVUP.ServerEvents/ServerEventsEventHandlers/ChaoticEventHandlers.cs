@@ -1,15 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using Exiled.API.Enums;
+﻿using Exiled.API.Enums;
 using Exiled.API.Extensions;
 using Exiled.API.Features;
 using Exiled.API.Features.Items;
 using Exiled.CustomItems.API.Features;
-using LightContainmentZoneDecontamination;
+using InventorySystem.Items;
 using MEC;
 using PlayerRoles;
 using UnityEngine;
+using VVUP.Base.API;
 using VVUP.ServerEvents.ServerEventsConfigs;
 using Door = Exiled.API.Features.Doors.Door;
 using ElevatorDoor = Exiled.API.Features.Doors.ElevatorDoor;
@@ -61,13 +59,13 @@ namespace VVUP.ServerEvents.ServerEventsEventHandlers
             for (;;)
             {
                 float chaoticEventCycle = _config.TimeForChaosEvent;
-                int chaosRandomNumber = Base.GetRandomNumber.GetRandomInt(1, 27);
+                int chaosRandomNumber = GetRandomNumber.GetRandomInt(1, 27);
                 Log.Debug(chaosRandomNumber);
                 if (_config.ChaosEventEndsOtherEvents)
                 {
                     Log.Debug("VVUP Server Events, Chaotic: Event ends other events active, ending other events.");
                     BlackoutEventHandlers.EndEvent();
-                    FreezingTemperaturesEventHandlers.EndEvent();
+                    //FreezingTemperaturesEventHandlers.EndEvent();
                     PeanutHydraEventHandlers.EndEvent();
                     PeanutInfectionEventHandlers.EndEvent();
                     ShortEventHandlers.EndEvent();
@@ -116,7 +114,7 @@ namespace VVUP.ServerEvents.ServerEventsEventHandlers
                                 Log.Debug("VVUP Server Events, Chaotic: Checking if players aren't a SCP or is dead");
                                 if (player.Role.Team != Team.SCPs || player.Role.Team != Team.Dead)
                                 {
-                                    int randomItemGiveRng = Base.GetRandomNumber.GetRandomInt(0, 2);
+                                    int randomItemGiveRng = GetRandomNumber.GetRandomInt(0, 2);
                                     Log.Debug($"VVUP Server Events, Chaotic: Deciding if {player.Nickname} gets a Custom Item or a Regular Item");
                                     if (_config.GiveRandomItemCustomitems)
                                     {
@@ -124,13 +122,13 @@ namespace VVUP.ServerEvents.ServerEventsEventHandlers
                                         {
                                             case 1:
                                                 CustomItem randomCustomItem =
-                                                    customItems[Base.GetRandomNumber.GetRandomInt(customItems.Count)];
+                                                    customItems[GetRandomNumber.GetRandomInt(customItems.Count)];
                                                 randomCustomItem.Give(player);
                                                 Log.Debug($"VVUP Server Events, Chaotic: {player.Nickname} has received custom item id {randomCustomItem}");
                                                 break;
                                             case 2:
                                                 ItemType randomStandardItem =
-                                                    standardItems[Base.GetRandomNumber.GetRandomInt(standardItems.Length)];
+                                                    standardItems[GetRandomNumber.GetRandomInt(standardItems.Length)];
                                                 player.AddItem(randomStandardItem);
                                                 Log.Debug($"VVUP Server Events, Chaotic: {player.Nickname} has received item id {randomStandardItem}");
                                                 break;
@@ -140,7 +138,7 @@ namespace VVUP.ServerEvents.ServerEventsEventHandlers
                                     else
                                     {
                                         ItemType randomStandardItem =
-                                            standardItems[Base.GetRandomNumber.GetRandomInt(standardItems.Length)];
+                                            standardItems[GetRandomNumber.GetRandomInt(standardItems.Length)];
                                         player.AddItem(randomStandardItem);
                                     }
 
@@ -167,7 +165,7 @@ namespace VVUP.ServerEvents.ServerEventsEventHandlers
                                 if (!_config.TeleportToFacilityAfterNuke && Warhead.IsDetonated)
                                 {
                                     Log.Debug($"VVUP Server Events, Chaotic: Warhead has been detonated, teleporting {player.Nickname} somewhere on Surface");
-                                    player.Teleport(Room.List.Where(r => r.Type is RoomType.Surface).GetRandomValue());
+                                    player.Teleport(Room.List.Where(r => r.Type is RoomType.SurfaceExterior or RoomType.SurfaceCassie or RoomType.SurfaceGarage or RoomType.SurfaceGateA or RoomType.SurfaceGateB).GetRandomValue());
                                 }
 
                                 else if (!_config.TeleportToLightAfterDecom &&
@@ -280,7 +278,7 @@ namespace VVUP.ServerEvents.ServerEventsEventHandlers
                                 if (player.Role.Team != Team.SCPs || player.Role.Team != Team.Dead)
                                 {
                                     Log.Debug($"VVUP Server Events, Chaotic: Checking if {player.Nickname} is able to get a random weapon");
-                                    ItemType randomWeapon = WeaponTypes[Base.GetRandomNumber.GetRandomInt(WeaponTypes.Count)];
+                                    ItemType randomWeapon = WeaponTypes[GetRandomNumber.GetRandomInt(WeaponTypes.Count)];
                                     if (_config.GiveRandomWeaponsToUnarmedPlayers)
                                     {
                                         foreach (var item in player.Items)
@@ -313,7 +311,7 @@ namespace VVUP.ServerEvents.ServerEventsEventHandlers
                                                     Log.Debug($"VVUP Server Events, Chaotic: Giving {player.Nickname} a predefined weapon");
                                                     player.AddItem(
                                                         _config.GiveRandomWeaponsDefined[
-                                                            Base.GetRandomNumber.GetRandomInt(_config.GiveRandomWeaponsDefined.Count)]);
+                                                            GetRandomNumber.GetRandomInt(_config.GiveRandomWeaponsDefined.Count)]);
                                                 }
 
                                                 player.Broadcast((ushort)_config.BroadcastDisplayTime,
@@ -351,7 +349,7 @@ namespace VVUP.ServerEvents.ServerEventsEventHandlers
                                                 Log.Debug($"VVUP Server Events, Chaotic: Giving {player.Nickname} a predefined weapon");
                                                 player.AddItem(
                                                     _config.GiveRandomWeaponsDefined[
-                                                        Base.GetRandomNumber.GetRandomInt(_config.GiveRandomWeaponsDefined.Count)]);
+                                                        GetRandomNumber.GetRandomInt(_config.GiveRandomWeaponsDefined.Count)]);
                                             }
 
                                             player.Broadcast((ushort)_config.BroadcastDisplayTime,
@@ -424,7 +422,7 @@ namespace VVUP.ServerEvents.ServerEventsEventHandlers
 
                         break;
                     // Freezing Temperatures
-                    case 9:
+                    /*case 9:
                         if (_config.ChaosEventEnablesOtherEvents)
                         {
                             Log.Debug("VVUP Server Events, Chaotic: Chaos Event Enables other Events true, running Freezing Temperature Event");
@@ -438,7 +436,7 @@ namespace VVUP.ServerEvents.ServerEventsEventHandlers
                             Log.Debug("VVUP Server Events, Chaotic: Chaos Event enabling other events is disabled");
                         }
 
-                        break;
+                        break;*/
                     // Peanut Hydra
                     case 10:
                         if (_config.ChaosEventEnablesOtherEvents)
@@ -509,10 +507,10 @@ namespace VVUP.ServerEvents.ServerEventsEventHandlers
                         {
                             Log.Debug("VVUP Server Events, Chaotic: FBI Open Up Event active, running code");
                             Log.Debug("VVUP Server Events, Chaotic: Getting a random non-foundation player");
-                            PlayerAPI FBIOpenUpTarget = GetRandomPlayerFBI();
+                            PlayerAPI fbiOpenUpTarget = GetRandomPlayer.GetPlayerNot(Side.Mtf, true);
                             Log.Debug(
-                                $"VVUP Server Events, Chaotic: Showing {FBIOpenUpTarget} the warning message they are about to have the foundation teleport to them");
-                            FBIOpenUpTarget.Broadcast((ushort)_config.BroadcastDisplayTime, _config.FBIOpenUpTargetText);
+                                $"VVUP Server Events, Chaotic: Showing {fbiOpenUpTarget} the warning message they are about to have the foundation teleport to them");
+                            fbiOpenUpTarget.Broadcast((ushort)_config.BroadcastDisplayTime, _config.FBIOpenUpTargetText);
                             yield return Timing.WaitForSeconds(_config.FBITeleportTime);
                             foreach (PlayerAPI player in PlayerAPI.List)
                             {
@@ -520,8 +518,8 @@ namespace VVUP.ServerEvents.ServerEventsEventHandlers
                                 {
                                     Log.Debug($"VVUP Server Events, Chaotic: {player.Nickname} is on the MTF, Showing warning text");
                                     player.Broadcast((ushort)_config.BroadcastDisplayTime, _config.FBIOpenUpMTFText);
-                                    Log.Debug($"VVUP Server Events, Chaotic: Teleporting {player.Nickname} to {FBIOpenUpTarget}");
-                                    player.Teleport(FBIOpenUpTarget.Position);
+                                    Log.Debug($"VVUP Server Events, Chaotic: Teleporting {player.Nickname} to {fbiOpenUpTarget}");
+                                    player.Teleport(fbiOpenUpTarget.Position);
                                 }
                             }
                         }
@@ -545,14 +543,14 @@ namespace VVUP.ServerEvents.ServerEventsEventHandlers
                                 player.Broadcast((ushort)_config.BroadcastDisplayTime, _config.GrenadeFeetText);
                             }
 
-                            yield return Timing.WaitForSeconds(Base.GetRandomNumber.GetRandomFloat(1, 50));
+                            yield return Timing.WaitForSeconds(GetRandomNumber.GetRandomFloat(1, 50));
 
                             foreach (PlayerAPI player in PlayerAPI.List)
                             {
                                 Log.Debug($"VVUP Server Events, Chaotic: Spawning a grenade on {player.Nickname}");
                                 ExplosiveGrenade grenade = (ExplosiveGrenade)Item.Create(ItemType.GrenadeHE);
                                 if (_config.GrenadeFeetRandomFuse)
-                                    grenade.FuseTime = Base.GetRandomNumber.GetRandomFloat(1, 50);
+                                    grenade.FuseTime = GetRandomNumber.GetRandomFloat(1, 50);
                                 else
                                     grenade.FuseTime = _config.GrenadeFeetFuse;
                                 grenade.SpawnActive(player.Position);
@@ -586,7 +584,7 @@ namespace VVUP.ServerEvents.ServerEventsEventHandlers
                             }
 
                             if (_config.UnsafeMedicalItemsUseRandomTime)
-                                yield return Timing.WaitForSeconds(Base.GetRandomNumber.GetRandomFloat(1, 50));
+                                yield return Timing.WaitForSeconds(GetRandomNumber.GetRandomFloat(1, 50));
                             else
                                 yield return Timing.WaitForSeconds(_config.UnsafeMedicalItemsFixedTime);
                             Log.Debug("VVUP Server Events, Chaotic: Disabling Event Handlers for on using medical item events");
@@ -631,7 +629,7 @@ namespace VVUP.ServerEvents.ServerEventsEventHandlers
                         if (_config.FakeoutRespawnAnnouncementsEvent)
                         {
                             Log.Debug("VVUP Server Events, Chaotic: Fakeout Respawn Announcements active, running code");
-                            int fakeoutRespawnRandom = Base.GetRandomNumber.GetRandomInt(1, 5);
+                            int fakeoutRespawnRandom = GetRandomNumber.GetRandomInt(1, 5);
                             string cassieMessage = string.Empty;
                             string cassieText = string.Empty;
                             int scpCount = 0;
@@ -651,8 +649,8 @@ namespace VVUP.ServerEvents.ServerEventsEventHandlers
                                             if (player.Role.Team == Team.SCPs)
                                                 scpCount++;
                                         }
-                                        int randomNatoLetter = Base.GetRandomNumber.GetRandomInt(1, 27);
-                                        int randomNatoNumber = Base.GetRandomNumber.GetRandomInt(2, 21);
+                                        int randomNatoLetter = GetRandomNumber.GetRandomInt(1, 27);
+                                        int randomNatoNumber = GetRandomNumber.GetRandomInt(2, 21);
                                         if (scpCount == 0)
                                         {
                                             cassieMessage = _config.FakeoutRespawnAnnouncementsUIUSCPSDeadCassie;
@@ -801,11 +799,11 @@ namespace VVUP.ServerEvents.ServerEventsEventHandlers
                                     Warhead.IsLocked = true;
                                 }
 
-                                if (!Map.IsLczDecontaminated)
+                                /*if (!Map.IsLczDecontaminated)
                                 {
                                     _previousDecomTime = DecontaminationController.Singleton.RoundStartTime;
                                     DecontaminationController.Singleton.RoundStartTime = -1.0;
-                                }
+                                }*/
                             }
 
                             _routerKickingSimulator = Timing.RunCoroutine(RouterKickingSimulator());
@@ -878,7 +876,7 @@ namespace VVUP.ServerEvents.ServerEventsEventHandlers
                                 List<PlayerAPI> allies = players.Where(p => p.Role.Team == player.Role.Team && !teleportedPlayers.Contains(p) && p != player).ToList();
                                 if (allies.Count == 0)
                                     continue;
-                                PlayerAPI ally = allies[Base.GetRandomNumber.GetRandomInt(allies.Count)];
+                                PlayerAPI ally = allies[GetRandomNumber.GetRandomInt(allies.Count)];
                                 Log.Debug($"VVUP Server Events, Chaotic: Teleporting {player.Nickname} to {ally.Nickname}");
                                 player.Position = ally.Position;
                                 teleportedPlayers.Add(player);
@@ -1180,10 +1178,10 @@ namespace VVUP.ServerEvents.ServerEventsEventHandlers
                         Log.Debug("VVUP Server Events, Chaotic: Waiting a fixed 15 seconds before reenabling decom & nuke");
                         Timing.WaitForSeconds(15);
                         Log.Debug("VVUP Server Events, Chaotic: 15 seconds has passed, reenabling decom and nuke");
-                        if (!Map.IsLczDecontaminated)
+                        /*if (!Map.IsLczDecontaminated)
                         {
                             DecontaminationController.Singleton.RoundStartTime = _previousDecomTime;
-                        }
+                        }*/
 
                         if (!Warhead.IsDetonated)
                         {
@@ -1226,18 +1224,6 @@ namespace VVUP.ServerEvents.ServerEventsEventHandlers
         private static bool IsWeapon(Item item)
         {
             return WeaponTypes.Contains(item.Type);
-        }
-
-        private static PlayerAPI GetRandomPlayerFBI()
-        {
-            Log.Debug("VVUP Server Events, Chaotic: Getting a random player for the FBI Open Up Chaos Event");
-            List<PlayerAPI> fbiOpenUpPossibleTargets = PlayerAPI.List.Where(p =>
-                p.Role != (RoleTypeId)Team.FoundationForces || p.Role != (RoleTypeId)Team.Scientists ||
-                p.Role != (RoleTypeId)Team.Dead).ToList();
-            if (fbiOpenUpPossibleTargets.Count == 0)
-                return null;
-            int index = Base.GetRandomNumber.GetRandomInt(fbiOpenUpPossibleTargets.Count);
-            return fbiOpenUpPossibleTargets[index];
         }
 
         private static string GetNatoName(int randomUnit)
@@ -1325,8 +1311,8 @@ namespace VVUP.ServerEvents.ServerEventsEventHandlers
                 {
                     cassieMessage = _config.FakeoutRespawnAnnouncementsMTFSCPSDeadCassie;
                     cassieText = _config.FakeoutRespawnAnnouncementsMTFSCPSDeadCassieText;
-                    int randomNatoLetter = Base.GetRandomNumber.GetRandomInt(1, 26);
-                    int randomNatoNumber = Base.GetRandomNumber.GetRandomInt(2, 20);
+                    int randomNatoLetter = GetRandomNumber.GetRandomInt(1, 26);
+                    int randomNatoNumber = GetRandomNumber.GetRandomInt(2, 20);
                     cassieMessage = cassieMessage.Replace("{designation}",
                         $"nato_{GetNatoLetter(randomNatoLetter)} {randomNatoNumber}");
                     cassieText = cassieText.Replace("{designation}",
@@ -1351,8 +1337,8 @@ namespace VVUP.ServerEvents.ServerEventsEventHandlers
                         cassieText = cassieText.Replace("SCP subject", "SCP subjects");
                     }
 
-                    int randomNatoLetter = Base.GetRandomNumber.GetRandomInt(1,  27);
-                    int randomNatoNumber = Base.GetRandomNumber.GetRandomInt(2, 21);
+                    int randomNatoLetter = GetRandomNumber.GetRandomInt(1,  27);
+                    int randomNatoNumber = GetRandomNumber.GetRandomInt(2, 21);
                     cassieMessage = cassieMessage.Replace("{designation}",
                         $"nato_{GetNatoLetter(randomNatoLetter)} {randomNatoNumber}");
                     cassieText = cassieText.Replace("{designation}",
