@@ -4,7 +4,6 @@ using Exiled.API.Features;
 using Exiled.API.Features.Items;
 using Exiled.CustomItems.API.Features;
 using InventorySystem.Items;
-using LightContainmentZoneDecontamination;
 using MEC;
 using PlayerRoles;
 using UnityEngine;
@@ -508,10 +507,10 @@ namespace VVUP.ServerEvents.ServerEventsEventHandlers
                         {
                             Log.Debug("VVUP Server Events, Chaotic: FBI Open Up Event active, running code");
                             Log.Debug("VVUP Server Events, Chaotic: Getting a random non-foundation player");
-                            PlayerAPI FBIOpenUpTarget = GetRandomPlayerFBI();
+                            PlayerAPI fbiOpenUpTarget = GetRandomPlayer.GetPlayerNot(Side.Mtf, true);
                             Log.Debug(
-                                $"VVUP Server Events, Chaotic: Showing {FBIOpenUpTarget} the warning message they are about to have the foundation teleport to them");
-                            FBIOpenUpTarget.Broadcast((ushort)_config.BroadcastDisplayTime, _config.FBIOpenUpTargetText);
+                                $"VVUP Server Events, Chaotic: Showing {fbiOpenUpTarget} the warning message they are about to have the foundation teleport to them");
+                            fbiOpenUpTarget.Broadcast((ushort)_config.BroadcastDisplayTime, _config.FBIOpenUpTargetText);
                             yield return Timing.WaitForSeconds(_config.FBITeleportTime);
                             foreach (PlayerAPI player in PlayerAPI.List)
                             {
@@ -519,8 +518,8 @@ namespace VVUP.ServerEvents.ServerEventsEventHandlers
                                 {
                                     Log.Debug($"VVUP Server Events, Chaotic: {player.Nickname} is on the MTF, Showing warning text");
                                     player.Broadcast((ushort)_config.BroadcastDisplayTime, _config.FBIOpenUpMTFText);
-                                    Log.Debug($"VVUP Server Events, Chaotic: Teleporting {player.Nickname} to {FBIOpenUpTarget}");
-                                    player.Teleport(FBIOpenUpTarget.Position);
+                                    Log.Debug($"VVUP Server Events, Chaotic: Teleporting {player.Nickname} to {fbiOpenUpTarget}");
+                                    player.Teleport(fbiOpenUpTarget.Position);
                                 }
                             }
                         }
@@ -1225,18 +1224,6 @@ namespace VVUP.ServerEvents.ServerEventsEventHandlers
         private static bool IsWeapon(Item item)
         {
             return WeaponTypes.Contains(item.Type);
-        }
-
-        private static PlayerAPI GetRandomPlayerFBI()
-        {
-            Log.Debug("VVUP Server Events, Chaotic: Getting a random player for the FBI Open Up Chaos Event");
-            List<PlayerAPI> fbiOpenUpPossibleTargets = PlayerAPI.List.Where(p =>
-                p.Role != (RoleTypeId)Team.FoundationForces || p.Role != (RoleTypeId)Team.Scientists ||
-                p.Role != (RoleTypeId)Team.Dead).ToList();
-            if (fbiOpenUpPossibleTargets.Count == 0)
-                return null;
-            int index = GetRandomNumber.GetRandomInt(fbiOpenUpPossibleTargets.Count);
-            return fbiOpenUpPossibleTargets[index];
         }
 
         private static string GetNatoName(int randomUnit)

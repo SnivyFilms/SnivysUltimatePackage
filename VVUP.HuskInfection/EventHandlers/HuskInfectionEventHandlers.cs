@@ -156,7 +156,7 @@ namespace VVUP.HuskInfection.EventHandlers
 
         private static Player GetHuskPlayerToTakeOver()
         {
-            return GetRandomSpectator.GetSpectator();
+            return GetRandomPlayer.GetPlayer(RoleTypeId.Spectator);
         }
     }
 }

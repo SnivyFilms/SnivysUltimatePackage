@@ -23,8 +23,8 @@
     </ItemGroup>
 
     <ItemGroup>
-        <Reference Include="Assembly-CSharp-firstpass"/>
         <Reference Include="CommandSystem.Core"/>
+        <Reference Include="DigitalDust"/>
         <Reference Include="mscorlib"/>
         <Reference Include="Mirror" Publicize="true"/>
         <Reference Include="NorthwoodLib"/>

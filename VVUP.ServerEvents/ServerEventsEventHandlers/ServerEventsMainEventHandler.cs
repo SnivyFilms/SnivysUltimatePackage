@@ -205,7 +205,7 @@ namespace VVUP.ServerEvents.ServerEventsEventHandlers
             ev.Player.Scale.Set(_PHEScale, _PHEScale, _PHEScale);
             //Get a random spectator and set them as a duplicate 173
             Log.Debug("VVUP Server Events: Getting a random spectator and set them as a duplicate 173");
-            Player newPlayer = GetRandomSpectator.GetSpectator();
+            Player newPlayer = GetRandomPlayer.GetPlayer(RoleTypeId.Spectator);
             switch (newPlayer)
             {
                 case null when PeanutHydraEventHandlers.Config.UseAttackersIfNeeded:
